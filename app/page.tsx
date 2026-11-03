@@ -8,7 +8,7 @@ import { createPortal } from "react-dom";
 
 const STARS = "★★★★★";
 const AUDIT_URL = "https://health.gvcoaching.co.uk/";
-const CALENDLY_URL = "https://calendly.com/georgegvcoaching/performance-diagnostic";
+const CALENDLY_URL = "https://calendly.com/georgegvcoaching/90-day-strategy-session";
 const TALK_ENQUIRY_URL = "mailto:george@gvcoaching.co.uk?subject=Talk%20enquiry";
 
 type Result = {
