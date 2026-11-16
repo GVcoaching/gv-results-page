@@ -39,15 +39,15 @@ type Weight = { kg: string; st: string; over?: string; kept: string };
 
 const WEIGHT: Record<string, Weight> = {
   "Kieran Kearns":   { kg: "35kg",  st: "5st 7lb",  kept: "over a year" },
-  "Vish":            { kg: "28kg",  st: "4st 5lb",  kept: "over a year" },
+  "Vish":            { kg: "28kg",  st: "4st 5lb",  over: "7 months", kept: "over a year" },
   "Rob Allen-Pugh":  { kg: "27kg",  st: "4st 3lb",  kept: "15 months" },
   "Jaz":             { kg: "18kg",  st: "2st 11lb", kept: "over two years" },
   "Andrew Thompson": { kg: "14kg",  st: "2st 2lb",  kept: "7 months" },
-  "Ian Tilley":      { kg: "13kg",  st: "2st",      kept: "10 months" },
+  "Ian Tilley":      { kg: "13kg",  st: "2st",      over: "4 months", kept: "over 10 months and counting" },
   "Dr Darren Hill":  { kg: "12kg",  st: "1st 12lb", kept: "7 months" },
-  "Matt Hadman":     { kg: "10kg",  st: "1st 8lb",  kept: "over two years" },
+  "Matt Hadman":     { kg: "12kg",  st: "1st 12lb", over: "6 months", kept: "over two years" },
   "Reece":           { kg: "7.5kg", st: "1st 2lb",  kept: "4 months" },
-  "Mark Harris":     { kg: "6kg",   st: "13lb",     kept: "10 months" },
+  "Mark Harris":     { kg: "12.5kg", st: "2st", kept: "10 months" },
   "Steve Want":      { kg: "6kg+",  st: "13lb+",    kept: "5 months" },
   "Lash Saranna":    { kg: "6kg+",  st: "1st+",     kept: "10 months" },
 };
@@ -66,7 +66,8 @@ const PROOF: Record<string, Proof> = {
     now: "The best year the business has had in a long time, and present and happier at home" },
   "Matt Hadman": { headline: "Working fewer hours, and getting more done.", said: false,
     before: "Never in control of his diet in his whole adult life",
-    now: "Fewer hours, more productive, and in control of food while thinking about it less" },
+    now: "Fewer hours, more productive, and in control of food while thinking about it less",
+    stat: "Matt Hadman lost 10kg in his first four months, 12kg over six months together, and has kept it off for over two years." },
   "Lukman": { headline: "A week that would have wrecked me became a conversation instead.",
     before: "His first patient complaint, in one of the most stressful weeks he had had in dentistry",
     now: "Handled it calmly with the psychology work we had done, and the complaint was dropped the next morning",
@@ -86,7 +87,8 @@ const PROOF: Record<string, Proof> = {
     now: "The energy to perform at work and keep up with his son, and his first Wolf Run in over a decade" },
   "Mark Harris": { headline: "You are what you repeatedly do.",
     before: "A goal set over ten years ago and never reached",
-    now: "Goal achieved, at 13.2% body fat, with the right actions feeling easy" },
+    now: "Goal achieved, at 13.2% body fat, with the right actions feeling easy",
+    stat: "Mark Harris went from 96kg to 83.5kg, losing 12.5kg, and has kept it off for 10 months." },
   "Andrew Thompson": { headline: "Long-term health is the ROI. This was life-changing for me.",
     now: "Resting heart rate down by 20% to 30%, and running quicker in his forties than he did in his thirties" },
   "Dr Darren Hill": { headline: "You've helped me remove the ceiling of what I thought I was capable of achieving.",
@@ -118,6 +120,7 @@ const PROOF: Record<string, Proof> = {
 };
 
 function statLine(name: string): string | undefined {
+  if (PROOF[name]?.stat) return PROOF[name].stat;
   const w = WEIGHT[name];
   if (w) return `${name} lost ${w.kg}${w.over ? ` in ${w.over}` : ""} and has kept it off for ${w.kept}.`;
   return PROOF[name]?.stat;
