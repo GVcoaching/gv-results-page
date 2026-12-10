@@ -58,10 +58,10 @@ const WEIGHT: Record<string, Weight> = {
 type Proof = { headline: string; said?: false; before?: string; now: string; stat?: string };
 
 const PROOF: Record<string, Proof> = {
-  "Dr Jassar El Jabouri": { headline: "It's not life changing, it's health changing.",
-    before: "Exhausting himself in the gym and starving himself thin, then party time, with health never the priority",
-    now: "Better sleep, more rest, and days off that are actually days off",
-    stat: "Dr Jassar El Jabouri is 8kg down, and his WHOOP age has dropped." },
+  "Dr Jassar El Jabouri": { headline: "Do it. I'm absolutely certain you'll benefit. I have no doubt.",
+    before: "Every diet was exhaustion and starvation: lose the weight fast, then party time, with health never the priority",
+    now: "8kg down, better sleep, more rest and days off that are actually days off. He's recommended George to his friends and family. In his words, it's not life changing, it's health changing",
+    stat: "Dr Jassar El Jabouri is 8kg down and his WHOOP age has dropped. His advice to anyone on the fence: whatever you think you'll get out of it, it's more." },
   "Dr Sanchia Jauch": { headline: "Recovery finally outweighing stress.",
     before: "A dentist, a practice owner, four kids and no energy left",
     now: "Leading six providers and twenty staff with the focus to run the practice at her best" },
