@@ -58,6 +58,10 @@ const WEIGHT: Record<string, Weight> = {
 type Proof = { headline: string; said?: false; before?: string; now: string; stat?: string };
 
 const PROOF: Record<string, Proof> = {
+  "Dr Jassar El Jabouri": { headline: "It's not life changing, it's health changing.",
+    before: "Exhausting himself in the gym and starving himself thin, then party time, with health never the priority",
+    now: "Better sleep, more rest, and days off that are actually days off",
+    stat: "Dr Jassar El Jabouri is 8kg down, and his WHOOP age has dropped." },
   "Dr Sanchia Jauch": { headline: "Recovery finally outweighing stress.",
     before: "A dentist, a practice owner, four kids and no energy left",
     now: "Leading six providers and twenty staff with the focus to run the practice at her best" },
@@ -145,6 +149,7 @@ function ProofText({ name, role }: { name: string; role: string }) {
 }
 
 const RESULTS: Result[] = [
+  { yt: "DEDF3fNqwL4", name: "Dr Jassar El Jabouri", role: "Endodontist · tech founder · former dental group owner" },
   { yt: "f5R6BKbbqfE", name: "Lash Saranna", role: "Co-Founder & CEO, EZOO" },
   { yt: "-JVQBhDAFr4", name: "Matt Hadman", role: "Head of Dental Groups, Patient Plan Direct" },
   { yt: "OSPaqdj69lQ", name: "Dr Sanchia Jauch", role: "Dental practice owner · past President, Namibia Dental Association" },
@@ -191,6 +196,7 @@ const QUOTES: Quote[] = [
 // card carries his story.
 // Data comes from RESULTS / QUOTES above.
 const CARD_ORDER: ["video" | "photo", string][] = [
+  ["video", "Dr Jassar El Jabouri"],
   ["video", "Dr Sanchia Jauch"],
   ["video", "Robbie Newton"],
   ["video", "Matt Hadman"],
