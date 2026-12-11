@@ -149,7 +149,7 @@ function ProofText({ name, role }: { name: string; role: string }) {
 }
 
 const RESULTS: Result[] = [
-  { yt: "DEDF3fNqwL4", name: "Dr Jassar El Jabouri", role: "Endodontist · tech founder · former dental group owner" },
+  { yt: "DEDF3fNqwL4", name: "Dr Jassar El Jabouri", role: "DWSI Endodontics · tech founder · former dental group owner" },
   { yt: "f5R6BKbbqfE", name: "Lash Saranna", role: "Co-Founder & CEO, EZOO" },
   { yt: "-JVQBhDAFr4", name: "Matt Hadman", role: "Head of Dental Groups, Patient Plan Direct" },
   { yt: "OSPaqdj69lQ", name: "Dr Sanchia Jauch", role: "Dental practice owner · past President, Namibia Dental Association" },
