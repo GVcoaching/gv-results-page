@@ -9,6 +9,8 @@ import { createPortal } from "react-dom";
 const STARS = "★★★★★";
 const AUDIT_URL = "https://health.gvcoaching.co.uk/";
 const CALENDLY_URL = "https://calendly.com/georgegvcoaching/90-day-strategy-session";
+// Sanchia's 9 month story video on YouTube.
+const SANCHIA_9M_YT = "pXcK16mYv0I";
 const TALK_ENQUIRY_URL = "mailto:george@gvcoaching.co.uk?subject=Talk%20enquiry";
 
 type Result = {
@@ -18,7 +20,12 @@ type Result = {
   // A short line in place of the full proof text, for a follow-on video
   // card when the person's photo card already tells the story.
   simple?: string;
+  // Two or more videos of the same client at different points (e.g. 3 and 9
+  // months in). The card shows a toggle and flips between them.
+  stages?: Stage[];
 };
+
+type Stage = { label: string; yt: string; poster?: string; proof: Proof };
 
 type Quote = {
   photo: string;
@@ -130,9 +137,9 @@ function statLine(name: string): string | undefined {
   return PROOF[name]?.stat;
 }
 
-function ProofText({ name, role }: { name: string; role: string }) {
-  const p = PROOF[name];
-  const stat = statLine(name);
+function ProofText({ name, role, proof }: { name: string; role: string; proof?: Proof }) {
+  const p = proof ?? PROOF[name];
+  const stat = proof ? proof.stat : statLine(name);
   return (
     <>
       <div className="stars">{STARS}</div>
@@ -148,11 +155,52 @@ function ProofText({ name, role }: { name: string; role: string }) {
   );
 }
 
+function StagedCard({ r, stages }: { r: Result; stages: Stage[] }) {
+  const live = stages.filter((st) => st.yt);
+  const [i, setI] = useState(live.length - 1);
+  const [flip, setFlip] = useState(0);
+  const st = live[i];
+  const pick = (n: number) => { if (n !== i) { setI(n); setFlip((f) => f + 1); } };
+  return (
+    <article className="slide slide-staged">
+      <div className="slide-vid">
+        <div className={flip ? "stage-flip" : ""} key={`v${flip}`}>
+          <YouTubeVideo id={st.yt} label={`${r.name}, ${st.label}`} poster={st.poster} />
+        </div>
+      </div>
+      <div className="slide-body">
+        {live.length > 1 && (
+          <div className="stage-tabs" role="tablist" aria-label={`${r.name}: results over time`}>
+            {live.map((x, n) => (
+              <button key={x.label} type="button" role="tab" aria-selected={n === i}
+                className={n === i ? "on" : ""} onClick={() => pick(n)}>{x.label}</button>
+            ))}
+          </div>
+        )}
+        <div className={flip ? "stage-flip" : ""} key={`t${flip}`}>
+          <ProofText name={r.name} role={r.role} proof={st.proof} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
 const RESULTS: Result[] = [
   { yt: "Kdr9WxchvQQ", name: "Dr Jassar El Jabouri", role: "DWSI Endodontics · tech founder · former dental group owner" },
   { yt: "f5R6BKbbqfE", name: "Lash Saranna", role: "Co-Founder & CEO, EZOO" },
   { yt: "-JVQBhDAFr4", name: "Matt Hadman", role: "Head of Dental Groups, Patient Plan Direct" },
-  { yt: "OSPaqdj69lQ", name: "Dr Sanchia Jauch", role: "Dental practice owner · past President, Namibia Dental Association" },
+  { yt: "OSPaqdj69lQ", name: "Dr Sanchia Jauch", role: "Dental practice owner · past President, Namibia Dental Association",
+    stages: [
+      { label: "3 months", yt: "OSPaqdj69lQ", proof: {
+        headline: "Your recovery should always be equal or greater than the stress.",
+        before: "A dentist, a practice owner, four kids and no energy left, and it was affecting her work and her family",
+        now: "The mental capacity for bigger work, energy left when she gets home, and still the energy to train" } },
+      { label: "9 months", yt: SANCHIA_9M_YT, poster: "/images/sanchia-9-months.jpg", proof: {
+        headline: "Clarity has been the biggest thing for me.",
+        before: "Overtraining, under eating and working through the day without eating",
+        now: "More energy, more clarity and happier, with back to back endodontics no longer a slog",
+        stat: "Nine months in, through knee rehab, relocating and restructuring the business." } },
+    ] },
   { yt: "nV757-4Yv4I", name: "Ian Tilley", role: "Operations Manager, NG Bailey Midlands" },
   { yt: "PjwqI1F6nYI", name: "Dr Darren Hill", role: "General dentist, Dublin" },
   { yt: "Afn8-jEouPU", name: "Mark Harris", role: "Serial business owner · IT, telecoms and property" },
@@ -718,6 +766,7 @@ export default function Page() {
               {CARDS.map((c) => {
                 if (c.kind === "video") {
                   const r = c.r;
+                  if (r.stages) return <StagedCard key={r.yt} r={r} stages={r.stages} />;
                   return (
                     <article className="slide" key={r.yt}>
                       <div className="slide-vid">

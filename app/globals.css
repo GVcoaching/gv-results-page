@@ -599,3 +599,12 @@ footer.site-footer { background: var(--navy-deep); color: rgba(255,255,255,.6); 
   .s-quote { margin-top: 6px; padding-top: 6px; font-size: 14.5px; }
 
 }
+
+/* Staged result card: one client at two points (e.g. 3 and 9 months) */
+.stage-tabs { display: inline-flex; align-self: flex-start; border: 1px solid var(--gold); border-radius: 999px; padding: 3px; margin-bottom: 10px; background: #fff; }
+.stage-tabs button { font: 600 12px/1 'Inter', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); background: transparent; border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background .25s, color .25s; }
+.stage-tabs button.on { background: var(--gold); color: var(--navy); }
+.stage-tabs button:not(.on):hover { background: rgba(201, 168, 106, .15); }
+.stage-flip { animation: stageFlip .5s ease both; transform-origin: center; backface-visibility: hidden; }
+@keyframes stageFlip { from { opacity: 0; transform: perspective(900px) rotateY(-70deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .stage-flip { animation: none; } }
