@@ -185,11 +185,13 @@ const RESULTS: Result[] = [
       { label: "3 months", yt: "OSPaqdj69lQ", proof: {
         hook: "Energy left for home, three months in.",
         headline: "Your recovery should always be equal or greater than the stress.",
-        now: "The mental capacity for bigger work, energy left when she gets home, and still the energy to train" } },
+        before: "A dentist, practice owner and mum of four with nothing left at home",
+        now: "Energy left for home, capacity for bigger work, and still training" } },
       { label: "9 months", yt: SANCHIA_9M_YT, poster: "/images/sanchia-9-months.jpg", proof: {
         hook: "More energy, more clarity and happier, nine months in.",
         headline: "Clarity has been the biggest thing for me.",
-        now: "More energy, more clarity and happier, with back to back endodontics no longer a slog",
+        before: "Overtraining, under eating and working all day without food",
+        now: "Back to back endos no longer a slog, through knee rehab and a move abroad",
         stat: "Nine months in, through knee rehab, relocating and restructuring the business." } },
     ] },
   { yt: "nV757-4Yv4I", name: "Ian Tilley", role: "Operations Manager, NG Bailey Midlands" },
