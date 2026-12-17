@@ -610,3 +610,8 @@ footer.site-footer { background: var(--navy-deep); color: rgba(255,255,255,.6); 
 .stage-flip { animation: stageFlip .5s ease both; transform-origin: center; backface-visibility: hidden; }
 @keyframes stageFlip { from { opacity: 0; transform: perspective(900px) rotateY(-70deg); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .stage-flip { animation: none; } }
+
+/* Thumbnails with a dark strip down the left edge (Mark, Jassar, Sanchia) */
+.vid.crop { overflow: hidden; }
+.vid.crop img { transform: scale(1.08); transform-origin: right center; }
+.vid.crop:hover img { transform: scale(1.1); }
