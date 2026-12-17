@@ -62,68 +62,73 @@ const WEIGHT: Record<string, Weight> = {
 // Every result card reads the same way: the change at work or at home in their
 // words, who they are, before and now, then the stat line underneath.
 // `said: false` marks a headline that is a summary, not their exact words.
-type Proof = { headline: string; said?: false; before?: string; now: string; stat?: string };
+// `hook` is the result, shown as the headline; the headline (their words) then sits underneath it.
+type Proof = { hook?: string; headline: string; said?: false; before?: string; now: string; stat?: string };
 
 const PROOF: Record<string, Proof> = {
-  "Dr Jassar El Jabouri": { headline: "Do it. I'm absolutely certain you'll benefit. I have no doubt.",
+  "Mark Topley": { hook: "Over 10kg down, with more energy and sharper focus.", headline: "I've got energy, I can focus, I feel stronger.",
+    before: "Couldn't keep it going around a busy diary, with energy that came and went and no switching off",
+    now: "Over 10kg down, health markers heading the right way, more present, and a long term approach that fits travel, busy weeks and weeks in hotels",
+    stat: "Mark Topley has lost over 10kg so far, around travel, busy weeks and weeks in hotels." },
+  "Dr Jassar El Jabouri": { hook: "8kg down. Not life changing, health changing.", headline: "Do it. I'm absolutely certain you'll benefit. I have no doubt.",
     before: "Every diet was exhaustion and starvation: lose the weight fast, then party time, with health never the priority",
     now: "8kg down, better sleep, more rest and days off that are actually days off. He's recommended George to his friends and family. In his words, it's not life changing, it's health changing",
     stat: "Dr Jassar El Jabouri is 8kg down and his WHOOP age has dropped. His advice to anyone on the fence: whatever you think you'll get out of it, it's more." },
-  "Dr Sanchia Jauch": { headline: "Recovery finally outweighing stress.",
+  "Dr Sanchia Jauch": { hook: "Energy left for home, while leading 20 staff.", headline: "Recovery finally outweighing stress.",
     before: "A dentist, a practice owner, four kids and no energy left",
     now: "Leading six providers and twenty staff with the focus to run the practice at her best" },
-  "Robbie Newton": { headline: "I'm the captain again, steering the ship.",
+  "Robbie Newton": { hook: "The best year his business has had in a long time.", headline: "I'm the captain again, steering the ship.",
     before: "Burnt out, with no brain space",
     now: "The best year the business has had in a long time, and present and happier at home" },
-  "Matt Hadman": { headline: "Working fewer hours, and getting more done.", said: false,
+  "Matt Hadman": { hook: "Lost 12kg, and kept it off for over two years.", headline: "Working fewer hours, and getting more done.", said: false,
     before: "Never in control of his diet in his whole adult life",
     now: "Fewer hours, more productive, and in control of food while thinking about it less",
     stat: "Matt Hadman lost 10kg in his first four months, 12kg over six months together, and has kept it off for over two years and counting." },
-  "Lukman": { headline: "A week that would have wrecked me became a conversation instead.",
+  "Lukman": { hook: "His first patient complaint, dropped the next morning.", headline: "A week that would have wrecked me became a conversation instead.",
     before: "His first patient complaint, in one of the most stressful weeks he had had in dentistry",
     now: "Handled it calmly with the psychology work we had done, and the complaint was dropped the next morning",
     stat: "WHOOP stress at its lowest during that week." },
-  "Vish": { headline: "Family members couldn't even recognise me.",
+  "Vish": { hook: "28kg down in 7 months, and kept off for over a year.", headline: "Family members couldn't even recognise me.",
     before: "On crutches after ACL reconstruction, and used to two-hour gym slogs",
     now: "Fully recovered alongside his physio, training in short, sharp sessions, with pizza and burgers still in" },
   "Lash Saranna": { headline: "Pain from 9/10 to 3/10.",
     before: "Years of body pain after multiple surgeries",
     now: "A training routine and healthy habits that fit life as a busy CEO" },
-  "Ian Tilley": { headline: "And it hasn't felt difficult.",
+  "Ian Tilley": { hook: "13kg down in 4 months, with sharper focus at work.", headline: "And it hasn't felt difficult.",
     now: "Higher energy, sharper focus, better business performance and more quality time with family" },
-  "Rob Allen-Pugh": { headline: "My mentality with health and fitness used to be all or nothing.",
+  "Rob Allen-Pugh": { hook: "27kg down, and kept off for 15 months.", headline: "My mentality with health and fitness used to be all or nothing.",
     before: "Stuck in the all-or-nothing cycle",
     now: "Consistency without extremes, and a routine that holds through busy periods" },
-  "Kieran Kearns": { headline: "Going to the root cause, and building my energy back up.",
+  "Kieran Kearns": { hook: "35kg down, and kept off for over a year.", headline: "Going to the root cause, and building my energy back up.",
     now: "The energy to perform at work and keep up with his son, and his first Wolf Run in over a decade" },
-  "Mark Harris": { headline: "You are what you repeatedly do.",
+  "Mark Harris": { hook: "12.5kg down, and a 10 year goal finally hit.", headline: "You are what you repeatedly do.",
     before: "A goal set over ten years ago and never reached",
     now: "Goal achieved, at 13.2% body fat, with the right actions feeling easy",
     stat: "Mark Harris went from 96kg to 83.5kg, losing 12.5kg, and has kept it off for over 10 months and counting." },
-  "Andrew Thompson": { headline: "Long-term health is the ROI. This was life-changing for me.",
+  "Andrew Thompson": { hook: "14kg down, and resting heart rate down 20% to 30%.", headline: "Long-term health is the ROI. This was life-changing for me.",
     now: "Resting heart rate down by 20% to 30%, and running quicker in his forties than he did in his thirties" },
-  "Dr Darren Hill": { headline: "You've helped me remove the ceiling of what I thought I was capable of achieving.",
+  "Dr Darren Hill": { hook: "12kg down, with his best ever VO2 max and HRV.", headline: "You've helped me remove the ceiling of what I thought I was capable of achieving.",
     now: "VO2 max and heart rate variability the highest they have ever been, resting heart rate the lowest" },
-  "Reece": { headline: "My first-ever half marathon. It was never even a target for me.",
+  "Reece": { hook: "His first ever half marathon, in 1 hour 49.", headline: "My first-ever half marathon. It was never even a target for me.",
     now: "His first half marathon, in 1 hour 49 minutes" },
-  "Jaz": { headline: "Mindset and fitness-wise, I'm the best I've ever been.",
+  "Jaz": { hook: "18kg down, and kept off for over two years.", headline: "Mindset and fitness-wise, I'm the best I've ever been.",
     now: "Back to a weight he had not seen in four years, and enjoying it, which is what makes it last" },
-  "Steve Want": { headline: "I've now got the energy to keep up with him.",
+  "Steve Want": { hook: "The energy to keep up with his four year old.", headline: "I've now got the energy to keep up with him.",
     before: "Crashing on the sofa after work",
     now: "Out on the trampoline with his four-year-old, stronger, with energy through the roof" },
-  "Commercial Director": { headline: "Big kudos to the mindset you helped me achieve, and the confidence I now have.",
+  "Commercial Director": { hook: "Headhunted for a six figure role, three months in.", headline: "Big kudos to the mindset you helped me achieve, and the confidence I now have.",
     before: "Lacking the confidence to go for more",
     now: "Headhunted three months in, for a role paying well over six figures" },
-  "Jacob": { headline: "Take the jump and work with George.",
+  "Jacob": { hook: "Back pain from 7/10 down to 0/10.", headline: "Take the jump and work with George.",
     before: "Back pain at 7/10, spiking to 9/10, and anxious about standing for long periods",
     now: "Pain at 0/10, stronger, more confident and posture corrected",
     stat: "Back pain down from 7/10 to 0/10." },
-  "Ben Rutter": { headline: "My mindset shift to not needing to overeat has been my biggest win.",
+  "Ben Rutter": { hook: "No more late night eating, with a new baby at home.", headline: "My mindset shift to not needing to overeat has been my biggest win.",
     before: "In a rut, having given up after various programmes",
     now: "The best fitness regime he has been on, with a new baby at home and no late-night eating" },
-  "Sam Sneyd": { headline: "The main benefit I've had is just a lot more energy.",
+  "Sam Sneyd": { hook: "A lot more energy, three and a half months in.", headline: "The main benefit I've had is just a lot more energy.",
     now: "Three and a half months in, on a plan built around a busy lifestyle" },
-  "Mani Konkon": { headline: "It became apparent quickly why my years had not been successful.",
+  "Mani Konkon": { hook: "A plan that finally lasts, after years of failed attempts.", headline: "It became apparent quickly why my years had not been successful.",
     before: "Years of failed attempts",
     now: "A sustainable plan, and a shift in mentality around healthy living" },
   "Sana Ali": { headline: "George's coaching style and training programme truly encompasses this, and that is why I love it so much.",
@@ -143,7 +148,14 @@ function ProofText({ name, role, proof }: { name: string; role: string; proof?: 
   return (
     <>
       <div className="stars">{STARS}</div>
-      <div className="p-head">{p.said === false ? p.headline : <>&ldquo;{p.headline}&rdquo;</>}</div>
+      {p.hook ? (
+        <>
+          <div className="p-head">{p.hook}</div>
+          <div className="p-quote">{p.said === false ? p.headline : <>&ldquo;{p.headline}&rdquo;</>}</div>
+        </>
+      ) : (
+        <div className="p-head">{p.said === false ? p.headline : <>&ldquo;{p.headline}&rdquo;</>}</div>
+      )}
       <div className="s-name">{name}</div>
       <div className="s-role">{role}</div>
       <p className="p-change">
@@ -186,16 +198,19 @@ function StagedCard({ r, stages }: { r: Result; stages: Stage[] }) {
 }
 
 const RESULTS: Result[] = [
+  { yt: "wb5fTmqJwTc", name: "Mark Topley", role: "Leadership and team performance coach · 25 years in dentistry" },
   { yt: "Kdr9WxchvQQ", name: "Dr Jassar El Jabouri", role: "DWSI Endodontics · tech founder · former dental group owner" },
   { yt: "f5R6BKbbqfE", name: "Lash Saranna", role: "Co-Founder & CEO, EZOO" },
   { yt: "-JVQBhDAFr4", name: "Matt Hadman", role: "Head of Dental Groups, Patient Plan Direct" },
   { yt: "OSPaqdj69lQ", name: "Dr Sanchia Jauch", role: "Dental practice owner · past President, Namibia Dental Association",
     stages: [
       { label: "3 months", yt: "OSPaqdj69lQ", proof: {
+        hook: "Energy left for home, three months in.",
         headline: "Your recovery should always be equal or greater than the stress.",
         before: "A dentist, a practice owner, four kids and no energy left, and it was affecting her work and her family",
         now: "The mental capacity for bigger work, energy left when she gets home, and still the energy to train" } },
       { label: "9 months", yt: SANCHIA_9M_YT, poster: "/images/sanchia-9-months.jpg", proof: {
+        hook: "More energy, more clarity and happier, nine months in.",
         headline: "Clarity has been the biggest thing for me.",
         before: "Overtraining, under eating and working through the day without eating",
         now: "More energy, more clarity and happier, with back to back endodontics no longer a slog",
@@ -244,6 +259,7 @@ const QUOTES: Quote[] = [
 // card carries his story.
 // Data comes from RESULTS / QUOTES above.
 const CARD_ORDER: ["video" | "photo", string][] = [
+  ["video", "Mark Topley"],
   ["video", "Dr Jassar El Jabouri"],
   ["video", "Dr Sanchia Jauch"],
   ["video", "Robbie Newton"],
