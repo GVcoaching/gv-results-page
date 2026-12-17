@@ -131,7 +131,7 @@ const PROOF: Record<string, Proof> = {
   "Mani Konkon": { hook: "A plan that finally lasts, after years of failed attempts.", headline: "It became apparent quickly why my years had not been successful.",
     before: "Years of failed attempts",
     now: "A sustainable plan, and a shift in mentality around healthy living" },
-  "Sana Ali": { headline: "George's coaching style and training programme truly encompasses this, and that is why I love it so much.",
+  "Sana Ali": { hook: "Coaching that covers her physical, mental and social health.", headline: "George's coaching style and training programme truly encompasses this, and that is why I love it so much.",
     now: "Coaching that covers physical, mental and social wellbeing, the definition of health she was first taught at medical school" },
 };
 
@@ -142,28 +142,16 @@ function statLine(name: string): string | undefined {
   return PROOF[name]?.stat;
 }
 
+// Lean card (17 Dec 2026): five stars, name, what they do, then the result. Nothing else,
+// so it reads at a glance. The before, now and stat details stay in PROOF for other uses.
 function ProofText({ name, role, proof }: { name: string; role: string; proof?: Proof }) {
   const p = proof ?? PROOF[name];
-  // A card that leads with the result doesn't repeat it in the small line underneath.
-  const stat = p.hook ? undefined : proof ? proof.stat : statLine(name);
   return (
     <>
       <div className="stars">{STARS}</div>
-      {p.hook ? (
-        <>
-          <div className="p-head">{p.hook}</div>
-          <div className="p-quote">{p.said === false ? p.headline : <>&ldquo;{p.headline}&rdquo;</>}</div>
-        </>
-      ) : (
-        <div className="p-head">{p.said === false ? p.headline : <>&ldquo;{p.headline}&rdquo;</>}</div>
-      )}
       <div className="s-name">{name}</div>
       <div className="s-role">{role}</div>
-      <p className="p-change">
-        {p.before && <><b>Before:</b> {p.before}. </>}
-        <b>Now:</b> {p.now}.
-      </p>
-      {stat && <div className="p-stat">{stat}</div>}
+      <div className="p-head p-result">{p.hook ?? (p.said === false ? p.headline : <>&ldquo;{p.headline}&rdquo;</>)}</div>
     </>
   );
 }
