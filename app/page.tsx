@@ -191,7 +191,7 @@ const RESULTS: Result[] = [
         hook: "More energy, more clarity and happier, nine months in.",
         headline: "Clarity has been the biggest thing for me.",
         before: "Overtraining, under eating and working all day without food",
-        now: "Back to back endos no longer a slog, through knee rehab and a move abroad",
+        now: "Back to back endos no longer a slog, through knee rehab and relocating",
         stat: "Nine months in, through knee rehab, relocating and restructuring the business." } },
     ] },
   { yt: "nV757-4Yv4I", name: "Ian Tilley", role: "Operations Manager, NG Bailey Midlands" },
