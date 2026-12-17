@@ -23,6 +23,8 @@ type Result = {
   // Two or more videos of the same client at different points (e.g. 3 and 9
   // months in). The card shows a toggle and flips between them.
   stages?: Stage[];
+  // The thumbnail has a dark strip down its left edge: zoom in slightly from the right to hide it.
+  crop?: boolean;
 };
 
 type Stage = { label: string; yt: string; poster?: string; proof: Proof };
@@ -66,7 +68,7 @@ const WEIGHT: Record<string, Weight> = {
 type Proof = { hook?: string; headline: string; said?: false; before?: string; now: string; stat?: string };
 
 const PROOF: Record<string, Proof> = {
-  "Mark Topley": { hook: "Over 10kg down, with the energy and focus to run his business.", headline: "I've got energy, I can focus, I feel stronger.",
+  "Mark Topley": { hook: "Over 10kg down, with loads more energy and focus.", headline: "I've got energy, I can focus, I feel stronger.",
     before: "Couldn't keep it going around a busy diary, with energy that crashed in the afternoon, no switching off, and a health change that never stuck",
     now: "Over 10kg down, health markers all significantly improved, more present, and a long term approach that fits travel, busy weeks and weeks in hotels" },
   "Dr Jassar El Jabouri": { hook: "8kg down. Not life changing, health changing.", headline: "Do it. I'm absolutely certain you'll benefit. I have no doubt.",
@@ -84,7 +86,7 @@ const PROOF: Record<string, Proof> = {
     stat: "Matt Hadman lost 10kg in his first four months, 12kg over six months together, and has kept it off for over two years and counting." },
   "Lukman": { hook: "His first patient complaint, dropped the next morning.", headline: "A week that would have wrecked me became a conversation instead.",
     before: "His first patient complaint, in one of the most stressful weeks he had had in dentistry",
-    now: "Handled it calmly with the psychology work we had done, and the complaint was dropped the next morning",
+    now: "Handled it calmly with the psychology work we had done, with WHOOP stress at its lowest that week, and the complaint was dropped the next morning",
     stat: "WHOOP stress at its lowest during that week." },
   "Vish": { hook: "28kg down in 7 months, and kept off for over a year.", headline: "Family members couldn't even recognise me.",
     before: "On crutches after ACL reconstruction, and used to two-hour gym slogs",
@@ -142,7 +144,8 @@ function statLine(name: string): string | undefined {
 
 function ProofText({ name, role, proof }: { name: string; role: string; proof?: Proof }) {
   const p = proof ?? PROOF[name];
-  const stat = proof ? proof.stat : statLine(name);
+  // A card that leads with the result doesn't repeat it in the small line underneath.
+  const stat = p.hook ? undefined : proof ? proof.stat : statLine(name);
   return (
     <>
       <div className="stars">{STARS}</div>
@@ -175,7 +178,7 @@ function StagedCard({ r, stages }: { r: Result; stages: Stage[] }) {
     <article className="slide slide-staged">
       <div className="slide-vid">
         <div className={flip ? "stage-flip" : ""} key={`v${flip}`}>
-          <YouTubeVideo id={st.yt} label={`${r.name}, ${st.label}`} poster={st.poster} />
+          <YouTubeVideo id={st.yt} label={`${r.name}, ${st.label}`} poster={st.poster} className={r.crop ? "crop" : ""} />
         </div>
       </div>
       <div className="slide-body">
@@ -196,11 +199,11 @@ function StagedCard({ r, stages }: { r: Result; stages: Stage[] }) {
 }
 
 const RESULTS: Result[] = [
-  { yt: "wb5fTmqJwTc", name: "Mark Topley", role: "Leadership and team performance coach · 25 years in dentistry" },
-  { yt: "Kdr9WxchvQQ", name: "Dr Jassar El Jabouri", role: "DWSI Endodontics · tech founder · former dental group owner" },
+  { yt: "wb5fTmqJwTc", crop: true, name: "Mark Topley", role: "Leadership and team performance coach · 25 years in dentistry" },
+  { yt: "Kdr9WxchvQQ", crop: true, name: "Dr Jassar El Jabouri", role: "DWSI Endodontics · tech founder · former dental group owner" },
   { yt: "f5R6BKbbqfE", name: "Lash Saranna", role: "Co-Founder & CEO, EZOO" },
   { yt: "-JVQBhDAFr4", name: "Matt Hadman", role: "Head of Dental Groups, Patient Plan Direct" },
-  { yt: "OSPaqdj69lQ", name: "Dr Sanchia Jauch", role: "Dental practice owner · past President, Namibia Dental Association",
+  { yt: "OSPaqdj69lQ", crop: true, name: "Dr Sanchia Jauch", role: "Dental practice owner · past President, Namibia Dental Association",
     stages: [
       { label: "3 months", yt: "OSPaqdj69lQ", proof: {
         hook: "Energy left for home, three months in.",
@@ -784,7 +787,7 @@ export default function Page() {
                   return (
                     <article className="slide" key={r.yt}>
                       <div className="slide-vid">
-                        <YouTubeVideo id={r.yt} label={r.name} />
+                        <YouTubeVideo id={r.yt} label={r.name} className={r.crop ? "crop" : ""} />
                       </div>
                       <div className="slide-body">
                         {r.simple ? (
