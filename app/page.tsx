@@ -260,31 +260,34 @@ const QUOTES: Quote[] = [
 // card carries his story.
 // Data comes from RESULTS / QUOTES above.
 const CARD_ORDER: ["video" | "photo", string][] = [
+  // Order for impact (17 Dec 2026): open with dental leaders and the biggest
+  // results, alternate dentists and business owners, weight results first and
+  // performance results between them, photo cards last.
   ["video", "Mark Topley"],
-  ["video", "Dr Jassar El Jabouri"],
-  ["video", "Dr Sanchia Jauch"],
-  ["video", "Robbie Newton"],
   ["video", "Matt Hadman"],
-  ["video", "Mark Harris"],
-  ["video", "Lash Saranna"],
-  ["video", "Ian Tilley"],
+  ["video", "Dr Sanchia Jauch"],
   ["photo", "Vish"],
   ["video", "Vish"],
-  ["video", "Dr Darren Hill"],
-  ["video", "Lukman"],
-  ["video", "Steve Want"],
-  ["video", "Andrew Thompson"],
-  ["video", "Rob Allen-Pugh"],
+  ["video", "Dr Jassar El Jabouri"],
   ["video", "Kieran Kearns"],
+  ["video", "Robbie Newton"],
+  ["video", "Dr Darren Hill"],
+  ["video", "Rob Allen-Pugh"],
+  ["video", "Mark Harris"],
+  ["video", "Lukman"],
+  ["video", "Ian Tilley"],
+  ["video", "Andrew Thompson"],
   ["video", "Commercial Director"],
+  ["video", "Lash Saranna"],
+  ["video", "Steve Want"],
   ["video", "Jacob"],
   ["video", "Ben Rutter"],
   // Photo cards
-  ["photo", "Reece"],
   ["photo", "Jaz"],
+  ["photo", "Reece"],
   ["photo", "Sam Sneyd"],
-  ["photo", "Sana Ali"],
   ["photo", "Mani Konkon"],
+  ["photo", "Sana Ali"],
 ];
 
 type Card = { kind: "video"; r: Result } | { kind: "photo"; q: Quote };
