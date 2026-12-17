@@ -613,5 +613,5 @@ footer.site-footer { background: var(--navy-deep); color: rgba(255,255,255,.6); 
 
 /* Thumbnails with a dark strip down the left edge (Mark, Jassar, Sanchia) */
 .vid.crop { overflow: hidden; }
-.vid.crop img { transform: scale(1.08); transform-origin: right center; }
-.vid.crop:hover img { transform: scale(1.1); }
+.vid.crop img { transform: scale(1.035); transform-origin: right center; }
+.vid.crop:hover img { transform: scale(1.05); }
