@@ -92,7 +92,7 @@ const PROOF: Record<string, Proof> = {
     before: "Stuck in the all or nothing cycle", now: "Consistent without extremes, even through his busiest periods" },
   "Kieran Kearns": { hook: "35kg down, and kept off for over a year.", headline: "Going to the root cause, and building my energy back up.",
     now: "Kept off for over a year, with the energy to perform at work, keep up with his son, and run his first Wolf Run in a decade" },
-  "Mark Harris": { hook: "12.5kg down, and a 10 year goal finally hit.", headline: "You are what you repeatedly do.",
+  "Mark Harris": { hook: "12.5kg down, a 10 year goal hit, and kept off for over a year.", headline: "You are what you repeatedly do.",
     before: "A goal set over 10 years ago and never reached", now: "96kg to 83.5kg, the right habits feel easy, and maintained for over a year",
     stat: "Mark Harris went from 96kg to 83.5kg, losing 12.5kg, and has kept it off for over a year." },
   "Andrew Thompson": { hook: "14kg down, and resting heart rate down 20% to 30%.", headline: "Long-term health is the ROI. This was life-changing for me.",
