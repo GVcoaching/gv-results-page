@@ -66,14 +66,12 @@ const WEIGHT: Record<string, Weight> = {
 type Proof = { hook?: string; headline: string; said?: false; before?: string; now: string; stat?: string };
 
 const PROOF: Record<string, Proof> = {
-  "Mark Topley": { hook: "Over 10kg down, with more energy and sharper focus.", headline: "I've got energy, I can focus, I feel stronger.",
-    before: "Couldn't keep it going around a busy diary, with energy that came and went and no switching off",
-    now: "Over 10kg down, health markers heading the right way, more present, and a long term approach that fits travel, busy weeks and weeks in hotels",
-    stat: "Mark Topley has lost over 10kg so far, around travel, busy weeks and weeks in hotels." },
+  "Mark Topley": { hook: "Over 10kg down, with the energy and focus to run his business.", headline: "I've got energy, I can focus, I feel stronger.",
+    before: "Couldn't keep it going around a busy diary, with energy that crashed in the afternoon, no switching off, and a health change that never stuck",
+    now: "Over 10kg down, health markers all significantly improved, more present, and a long term approach that fits travel, busy weeks and weeks in hotels" },
   "Dr Jassar El Jabouri": { hook: "8kg down. Not life changing, health changing.", headline: "Do it. I'm absolutely certain you'll benefit. I have no doubt.",
     before: "Every diet was exhaustion and starvation: lose the weight fast, then party time, with health never the priority",
-    now: "8kg down, better sleep, more rest and days off that are actually days off. He's recommended George to his friends and family. In his words, it's not life changing, it's health changing",
-    stat: "Dr Jassar El Jabouri is 8kg down and his WHOOP age has dropped. His advice to anyone on the fence: whatever you think you'll get out of it, it's more." },
+    now: "Better sleep, a lower WHOOP age, more rest and days off that are actually days off. He's recommended George to his friends and family" },
   "Dr Sanchia Jauch": { hook: "Energy left for home, while leading 20 staff.", headline: "Recovery finally outweighing stress.",
     before: "A dentist, a practice owner, four kids and no energy left",
     now: "Leading six providers and twenty staff with the focus to run the practice at her best" },
