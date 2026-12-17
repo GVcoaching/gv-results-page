@@ -618,7 +618,8 @@ footer.site-footer { background: var(--navy-deep); color: rgba(255,255,255,.6); 
 
 /* Lean testimonial card: the result sits under the name and role */
 .p-head.p-result { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
-.p-ba { margin-top: 12px; display: grid; gap: 6px; }
-.p-ba p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--text-2); }
-.p-ba b { display: inline-block; min-width: 56px; margin-right: 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
-@media (min-width: 900px) { .p-ba p { font-size: 15px; } }
+.p-ba { margin-top: 12px; display: grid; grid-template-columns: max-content 1fr; column-gap: 10px; row-gap: 6px; align-items: baseline; }
+.p-ba p { display: contents; }
+.p-ba b { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.p-ba span { font-size: 14px; line-height: 1.45; color: var(--text-2); }
+@media (min-width: 900px) { .p-ba span { font-size: 15px; } }

@@ -138,8 +138,8 @@ function ProofText({ name, role, proof }: { name: string; role: string; proof?: 
       <div className="s-role">{role}</div>
       <div className="p-head p-result">{p.hook ?? (p.said === false ? p.headline : <>&ldquo;{p.headline}&rdquo;</>)}</div>
       <div className="p-ba">
-        {p.before && <p><b>Before</b>{p.before}.</p>}
-        <p><b>Now</b>{p.now}.</p>
+        {p.before && <p><b>Before</b><span>{p.before}.</span></p>}
+        <p><b>Now</b><span>{p.now}.</span></p>
       </div>
     </>
   );
