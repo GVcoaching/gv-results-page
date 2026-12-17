@@ -623,3 +623,8 @@ footer.site-footer { background: var(--navy-deep); color: rgba(255,255,255,.6); 
 .p-ba b { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
 .p-ba span { font-size: 14px; line-height: 1.45; color: var(--text-2); }
 @media (min-width: 900px) { .p-ba span { font-size: 15px; } }
+@media (max-width: 599px) {
+  .p-ba { grid-template-columns: 1fr; row-gap: 2px; }
+  .p-ba b { margin-top: 6px; }
+  .p-ba b:first-child { margin-top: 0; }
+}
