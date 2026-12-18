@@ -48,7 +48,7 @@ type Weight = { kg: string; st: string; over?: string; kept: string };
 
 const WEIGHT: Record<string, Weight> = {
   "Kieran Kearns":   { kg: "35kg",  st: "5st 7lb",  kept: "over a year and counting" },
-  "Vish":            { kg: "28kg",  st: "4st 5lb",  over: "7 months", kept: "over a year and counting" },
+  "Vish":            { kg: "25kg",  st: "3st 13lb",  over: "7 months", kept: "over a year and counting" },
   "Rob Allen-Pugh":  { kg: "27kg",  st: "4st 3lb",  kept: "15 months and counting" },
   "Jaz":             { kg: "18kg",  st: "2st 11lb", kept: "over two years" },
   "Andrew Thompson": { kg: "14kg",  st: "2st 2lb",  kept: "7 months and counting" },
@@ -82,7 +82,7 @@ const PROOF: Record<string, Proof> = {
   "Lukman": { hook: "His first patient complaint, dropped the next morning.", headline: "A week that would have wrecked me became a conversation instead.",
     before: "His first patient complaint, in his most stressful week in dentistry", now: "Handled it calmly, with WHOOP stress at its lowest that week",
     stat: "WHOOP stress at its lowest during that week." },
-  "Vish": { hook: "28kg down in 7 months, and kept off for over a year.", headline: "Family members couldn't even recognise me.",
+  "Vish": { hook: "25kg down in 7 months, and kept off for over a year.", headline: "Family members couldn't even recognise me.",
     before: "On crutches after ACL surgery, used to two hour gym slogs", now: "Fully recovered, short sharp sessions, with pizza and burgers still in" },
   "Lash Saranna": { headline: "Pain from 9/10 to 3/10.",
     before: "Years of body pain after multiple surgeries", now: "Pain down to 3/10, with training that fits life as a busy CEO" },
