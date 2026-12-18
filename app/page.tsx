@@ -188,10 +188,10 @@ const RESULTS: Result[] = [
         before: "A dentist, practice owner and mum of four with nothing left at home",
         now: "Energy left for home, capacity for bigger work, and still training" } },
       { label: "9 months", yt: SANCHIA_9M_YT, poster: "/images/sanchia-9-months.jpg", proof: {
-        hook: "More energy, more clarity and happier, nine months in.",
+        hook: "More energy for home and for bigger work, nine months in.",
         headline: "Clarity has been the biggest thing for me.",
         before: "Overtraining, under eating and working all day without food",
-        now: "Back to back endos no longer a slog, through knee rehab and relocating",
+        now: "More clarity, happier, and back to back endos no longer a slog",
         stat: "Nine months in, through knee rehab, relocating and restructuring the business." } },
     ] },
   { yt: "nV757-4Yv4I", name: "Ian Tilley", role: "Operations Manager, NG Bailey Midlands" },
